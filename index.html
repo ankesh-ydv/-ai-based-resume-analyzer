@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Resume Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-decoration"></div>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">AI Hiring Toolkit</p>
+        <h1>AI-Based Resume Analyzer</h1>
+      </div>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <span class="toggle-thumb"></span>
+      </button>
+    </header>
+
+    <main class="app-grid">
+      <section class="card upload-section fade-in">
+        <h2>1. Resume Upload</h2>
+        <p class="muted">Upload a PDF resume with drag & drop or file picker.</p>
+        <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Upload resume PDF">
+          <input id="resumeInput" type="file" accept=".pdf,application/pdf" hidden />
+          <p class="drop-main">Drop resume PDF here</p>
+          <p class="drop-sub">or click to choose a file</p>
+        </div>
+        <div class="upload-controls">
+          <button id="pickFileBtn" class="btn btn-primary" type="button">Choose PDF</button>
+          <button id="sampleResumeBtn" class="btn btn-secondary" type="button">Use Sample Resume</button>
+        </div>
+        <p id="fileInfo" class="file-info">No resume uploaded</p>
+      </section>
+
+      <section class="card jd-section fade-in">
+        <h2>2. Job Description</h2>
+        <p class="muted">Paste the target role description for ATS comparison.</p>
+        <textarea
+          id="jobDescription"
+          placeholder="Example: Looking for a frontend developer with experience in JavaScript, React, REST APIs, SQL, testing, and performance optimization. Candidate should collaborate cross-functionally and deliver measurable impact."
+        ></textarea>
+        <div class="upload-controls">
+          <button id="sampleJdBtn" class="btn btn-secondary" type="button">Use Sample Job Description</button>
+          <button id="clearBtn" class="btn btn-ghost" type="button">Clear</button>
+        </div>
+      </section>
+
+      <section class="card actions-section fade-in">
+        <h2>3. Analyze</h2>
+        <p class="muted">Run ATS-style keyword and skill matching with resume intelligence.</p>
+        <button id="analyzeBtn" class="btn btn-primary btn-wide" type="button">
+          <span class="btn-label">Analyze Resume</span>
+          <span class="btn-spinner hidden"></span>
+        </button>
+      </section>
+
+      <section id="resultsSection" class="card results-section fade-in hidden">
+        <div class="results-head">
+          <h2>Results Dashboard</h2>
+          <button id="downloadReportBtn" class="btn btn-secondary" type="button">Download Report (PDF)</button>
+        </div>
+
+        <div class="score-wrap">
+          <div id="scoreRing" class="score-ring poor">
+            <div class="score-inner">
+              <span id="atsScoreValue" class="score-value">0</span>
+              <span class="score-label">ATS Score</span>
+            </div>
+          </div>
+
+          <div class="score-details">
+            <p class="match-line">
+              Match Percentage:
+              <strong id="matchPercentage">0%</strong>
+            </p>
+            <div class="match-bar">
+              <div id="matchBarFill" class="match-bar-fill"></div>
+            </div>
+            <ul id="strengthAreas" class="pill-list"></ul>
+          </div>
+        </div>
+
+        <div class="result-grid">
+          <article class="result-card good">
+            <h3>Matched Skills</h3>
+            <ul id="matchedSkills" class="tag-list"></ul>
+          </article>
+          <article class="result-card bad">
+            <h3>Missing Skills</h3>
+            <ul id="missingSkills" class="tag-list"></ul>
+          </article>
+          <article class="result-card info">
+            <h3>Missing Keywords</h3>
+            <ul id="missingKeywords" class="tag-list"></ul>
+          </article>
+          <article class="result-card info">
+            <h3>Suggestions</h3>
+            <ul id="suggestions" class="text-list"></ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="card preview-section fade-in">
+        <h2>Resume Preview</h2>
+        <p class="muted">Matched keywords are highlighted after analysis.</p>
+        <div id="resumePreview" class="resume-preview">Resume text will appear here.</div>
+      </section>
+
+      <section class="card history-section fade-in">
+        <h2>Previous Analyses</h2>
+        <p class="muted">Saved automatically in your browser local storage.</p>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </main>
+
+    <div id="loadingOverlay" class="loading-overlay hidden">
+      <div class="spinner"></div>
+      <p id="loadingText">Processing...</p>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
